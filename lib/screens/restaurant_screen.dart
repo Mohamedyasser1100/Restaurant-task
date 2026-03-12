@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:task/constants/app_colors.dart';
+import 'package:task/constants/app_styles.dart';
 import 'package:task/models/food_item.dart';
+import 'package:task/screens/meal_screen.dart';
 import 'package:task/widgets/atmosphere_section.dart';
 import 'package:task/widgets/food_card.dart';
 import 'package:task/widgets/restaurant_header.dart';
@@ -45,7 +47,10 @@ class RestaurantScreen extends StatelessWidget {
         child: SingleChildScrollView(
           child: Column(
             children: [
-              RestaurantHeader(),
+              RestaurantHeader(
+                backgroundImage: 'assets/images/rest_header.png',
+                profileImage: 'assets/images/profile.png',
+              ),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
                 child: Column(
@@ -59,18 +64,20 @@ class RestaurantScreen extends StatelessWidget {
                         fontFamily: 'Satoshi',
                       ),
                     ),
-                    Text(
-                      'CEANO',
-                      style: TextStyle(
-                        fontSize: 28.sp,
-                        color: AppColors.goldColor,
-                        fontFamily: 'Satoshi',
-                      ),
+                    ShaderMask(
+                      shaderCallback: (bounds) =>
+                          LinearGradient(
+                            colors: [Color(0xFFE4B679), Color(0xFFFEE5C4)],
+                          ).createShader(
+                            Rect.fromLTWH(0, 0, bounds.width, bounds.height),
+                          ),
+                      child: Text('CENO', style: AppStyles.goldText24Bold),
                     ),
+
                     SizedBox(height: 4.h),
                     Text(
                       'Lorem ipsum dolor sit amet, consectetur adipiscing elit.\nSed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. ',
-                      style: TextStyle(color: AppColors.offwhiteColor),
+                      style: AppStyles.whiteText24w500,
                     ),
                     SizedBox(height: 16),
                     AtmosphereSection(),
@@ -88,7 +95,17 @@ class RestaurantScreen extends StatelessWidget {
                         StaggeredGridTile.count(
                           crossAxisCellCount: 1,
                           mainAxisCellCount: 0.9,
-                          child: FoodCard(item: foodItems[0], onTap: () {}),
+                          child: FoodCard(
+                            item: foodItems[0],
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => MealScreen(),
+                                ),
+                              );
+                            },
+                          ),
                         ),
                         StaggeredGridTile.count(
                           crossAxisCellCount: 1,

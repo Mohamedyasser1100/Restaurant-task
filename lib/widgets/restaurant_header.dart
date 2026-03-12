@@ -2,18 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class RestaurantHeader extends StatelessWidget {
-  const RestaurantHeader({super.key});
+  final String backgroundImage;
+  final String? profileImage;
+
+  const RestaurantHeader({
+    super.key,
+    required this.backgroundImage,
+    this.profileImage,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Stack(
       children: [
         Container(
-          height: 250.h,
+          height: 260.h,
           width: double.infinity,
           decoration: BoxDecoration(
             image: DecorationImage(
-              image: AssetImage('assets/images/rest_header.png'),
+              image: AssetImage(backgroundImage),
               fit: BoxFit.cover,
             ),
           ),
@@ -29,10 +36,11 @@ class RestaurantHeader extends StatelessWidget {
                 backgroundColor: Colors.black54,
                 child: Icon(Icons.arrow_back, color: Colors.white),
               ),
-              CircleAvatar(
-                backgroundColor: Colors.black54,
-                backgroundImage: AssetImage('assets/images/profile.png'),
-              ),
+              if (profileImage != null)
+                CircleAvatar(
+                  backgroundColor: Colors.black54,
+                  backgroundImage: AssetImage(profileImage!),
+                ),
             ],
           ),
         ),
